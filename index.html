@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战 - 单双人游戏</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏开始界面 -->
+        <div id="start-screen" class="screen">
+            <h1>坦克大战</h1>
+            <div class="menu-options">
+                <button id="single-player">单人游戏</button>
+                <button id="two-players">双人游戏</button>
+                <button id="instructions">游戏说明</button>
+            </div>
+        </div>
+
+        <!-- 游戏说明界面 -->
+        <div id="instructions-screen" class="screen hidden">
+            <h2>游戏说明</h2>
+            <div class="instructions-content">
+                <h3>单人游戏控制:</h3>
+                <p>方向键: 移动坦克</p>
+                <p>空格键: 发射子弹</p>
+                
+                <h3>双人游戏控制:</h3>
+                <p>玩家1:</p>
+                <p>方向键: 移动坦克</p>
+                <p>空格键: 发射子弹</p>
+                <p>玩家2:</p>
+                <p>WASD键: 移动坦克</p>
+                <p>Enter键: 发射子弹</p>
+                
+                <h3>游戏目标:</h3>
+                <p>击败所有敌人坦克，保护你的基地！</p>
+            </div>
+            <button id="back-to-menu">返回菜单</button>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-info">
+                <div class="player-lives">
+                    <span id="player1-lives">玩家1: 3条命</span>
+                    <span id="player2-lives" class="hidden">玩家2: 3条命</span>
+                </div>
+                <div class="game-stats">
+                    <span id="score">分数: 0</span>
+                    <span id="enemies-left">敌人剩余: 20</span>
+                </div>
+            </div>
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            <button id="pause-button">暂停</button>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="pause-screen" class="screen hidden">
+            <h2>游戏暂停</h2>
+            <button id="resume-button">继续游戏</button>
+            <button id="quit-to-menu">返回菜单</button>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over-screen" class="screen hidden">
+            <h2>游戏结束</h2>
+            <p id="game-over-message">游戏结束！</p>
+            <p id="final-score">最终分数: 0</p>
+            <button id="play-again">再玩一次</button>
+            <button id="quit-game">退出游戏</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
